@@ -1,11 +1,5 @@
-[env]
-PI_CONFIG_DIR = ".config/omp"
-
-[tools]
-"conda:ttyd" = "latest"
-"aqua:ouch-org/ouch" = { version = "latest" }
-mole = "latest"
-oh-my-pi = { version = "latest", rename_exe = "omp", postinstall = "omp config init-xdg" }
+[bootstrap.macos]
+command_line_tools = true
 
 [bootstrap.hooks.pre-defaults]
 run = """
@@ -13,16 +7,14 @@ scutil --set ComputerName MBA
 scutil --set HostName MBA
 scutil --set LocalHostName MBA
 hidutil property --set '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc": 0x700000039, "HIDKeyboardModifierMappingDst": 0x7000000E0}]}'
-touch ~/.bash_sessions_disable
 """
 
 [bootstrap.packages]
-"brew:container" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:stats" = "latest"
-"brew-cask:tailscale" = "latest"
+"brew:tailscale" = "latest"
 
-[bootstrap.macos.dock]
+[bootstrap.settings.macos.dock]
 autohide = true
 autohide_delay = 0.0
 autohide_time_modifier = 0.0
@@ -36,25 +28,23 @@ apps = [
   "/Applications/Ghostty.app",
 ]
 
-[bootstrap.macos.finder]
+[bootstrap.settings.macos.finder]
 show_all_files = true
 show_pathbar = true
 preferred_view_style = "list"
 
-[bootstrap.macos.keyboard]
+[bootstrap.settings.macos.keyboard]
 key_repeat = 1
 initial_key_repeat = 10
 
-[bootstrap.macos.trackpad]
+[bootstrap.settings.macos.trackpad]
 tap_to_click = true
 
-[bootstrap.macos.defaults."com.apple.dock"]
-static-only = false
-expose-group-apps = false
+[bootstrap.settings.macos.defaults."com.apple.dock"]
 wvous-bl-corner = 10
 wvous-br-corner = 5
 
-[bootstrap.macos.defaults."com.apple.finder"]
+[bootstrap.settings.macos.defaults."com.apple.finder"]
 AppleShowAllExtensions = true
 ShowExternalHardDrivesOnDesktop = false
 ShowHardDrivesOnDesktop = false
@@ -66,7 +56,7 @@ NewWindowTarget = "PfHm"
 FXDefaultSearchScope = "SCcf"
 FXCalculateAllSizes = false
 
-[bootstrap.macos.defaults."com.apple.menuextra.clock"]
+[bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
 FlashDateSeparators = false
 Show24Hour = true
 ShowAMPM = true
@@ -74,26 +64,21 @@ ShowDate = true
 ShowDayOfWeek = true
 ShowSeconds = true
 
-[bootstrap.macos.defaults."com.apple.screencapture"]
+[bootstrap.settings.macos.defaults."com.apple.screencapture"]
 type = "jpg"
 
-[bootstrap.macos.defaults."com.apple.WindowManager"]
+[bootstrap.settings.macos.defaults."com.apple.WindowManager"]
 EnableStandardClickToShowDesktop = false
 
-[bootstrap.macos.defaults."com.apple.controlcenter"]
+[bootstrap.settings.macos.defaults."com.apple.controlcenter"]
 "NSStatusItem VisibleCC Bluetooth" = 1
 
-[bootstrap.macos.defaults."com.apple.AppleMultitouchTrackpad"]
-TrackpadThreeFingerDrag = false
-Clicking = true
-TrackpadTrackingSpeed = 3.0
-
-[bootstrap.macos.defaults.NSGlobalDomain]
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
 trackpad = 3.0
 mouse = 3.0
 AppleInterfaceStyle = "Dark"
 
-[[bootstrap.macos.defaults_entries]]
+[[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.symbolichotkeys"
 key = "AppleSymbolicHotKeys"
 path = ["237"]
@@ -103,7 +88,7 @@ value = { enabled = true, value = { parameters = [
   786432,
 ], type = "standard" } }
 
-[[bootstrap.macos.defaults_entries]]
+[[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.symbolichotkeys"
 key = "AppleSymbolicHotKeys"
 path = ["240"]
@@ -113,7 +98,7 @@ value = { enabled = true, value = { parameters = [
   9175040,
 ], type = "standard" } }
 
-[[bootstrap.macos.defaults_entries]]
+[[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.symbolichotkeys"
 key = "AppleSymbolicHotKeys"
 path = ["241"]
@@ -123,7 +108,7 @@ value = { enabled = true, value = { parameters = [
   9175040,
 ], type = "standard" } }
 
-[[bootstrap.macos.defaults_entries]]
+[[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.symbolichotkeys"
 key = "AppleSymbolicHotKeys"
 path = ["242"]
@@ -133,7 +118,7 @@ value = { enabled = true, value = { parameters = [
   9175040,
 ], type = "standard" } }
 
-[[bootstrap.macos.defaults_entries]]
+[[bootstrap.settings.macos.defaults_entries]]
 domain = "com.apple.symbolichotkeys"
 key = "AppleSymbolicHotKeys"
 path = ["243"]

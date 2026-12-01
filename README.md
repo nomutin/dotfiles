@@ -5,7 +5,8 @@
 [![Distribution Links](https://github.com/nomutin/dotfiles/actions/workflows/deploy-distribution-links.yaml/badge.svg)](https://github.com/nomutin/dotfiles/actions/workflows/deploy-distribution-links.yaml)
 
 ```shell
-curl -fsSL https://nomutin.github.io/dotfiles/install.sh | bash
+curl https://mise.run | sh
+~/.local/bin/mise bs --from https://github.com/nomutin/dotfiles.git --from-dir ~/.dotfiles
 ```
 
 Settings for:

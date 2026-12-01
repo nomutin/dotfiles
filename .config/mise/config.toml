@@ -21,7 +21,9 @@ XDG_STATE_HOME = "${HOME}/.local/state"
 
 DOTNET_CLI_HOME = "${XDG_DATA_HOME}/dotnet"
 HISTFILE = "${XDG_STATE_HOME}/bash/history"
+NPM_CONFIG_USERCONFIG = "${XDG_CONFIG_HOME}/npm/npmrc"
 LESSHISTFILE = "${XDG_STATE_HOME}/less/history"
+PI_CONFIG_DIR = ".config/omp"
 VIMINIT = 'source ${XDG_CONFIG_HOME}/vim/vimrc'
 
 [shell_alias]
@@ -35,16 +37,20 @@ enter = ['mkdir -p "${XDG_STATE_HOME}"/bash']
 [tools]
 "github:k8s-1/bashls" = "latest"
 github-cli = "latest"
+"github:sorenisanerd/gotty" = "latest"
 jq = "latest"
 "github:atusy/kakehashi" = "latest"
 lazygit = "latest"
+node = "latest"
+mole = "latest"
+"github:ouch-org/ouch" = "latest"
+oh-my-pi = { version = "latest", rename_exe = "omp", postinstall = "omp config init-xdg" }
 shellcheck = "latest"
 shfmt = "latest"
 tmux = "latest"
 tombi = "latest"
 ripgrep = "latest"
 uv = "latest"
-"github:chdalski/rlsp" = { version = "latest", version_prefix = "rlsp-yaml-v" }
 
 [bootstrap.user]
 login_shell = "/bin/bash"

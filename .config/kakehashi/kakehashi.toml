@@ -59,8 +59,3 @@ root_markers = ["ruff.toml", "pyproject.toml", ".git"]
 cmd = ["vtsls", "--stdio"]
 languages = ["javascript", "javascriptreact", "typescript", "typescriptreact"]
 root_markers = [".git"]
-
-[languageServers.yamlls]
-cmd = ["rlsp-yaml"]
-languages = ["yaml", "yaml.docker-compose", "yaml.gitlab", "yaml.helm-values"]
-workspaceMarkers = [".git"]
