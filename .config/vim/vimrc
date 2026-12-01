@@ -1,17 +1,15 @@
 " ===== Builtin =====
 set encoding=utf-8
-set autoread
+set autoread hidden
 set background=dark
 set clipboard=unnamed
 set completeopt=menuone,noinsert,noselect pumheight=10
-set cursorline
+set cursorline ruler
 set expandtab tabstop=2 shiftwidth=0
-set hidden
 set hlsearch incsearch ignorecase smartcase
 set list listchars=tab:>\ ,trail:-,nbsp:+,extends:>,precedes:<
 set regexpengine=0
 set runtimepath+=$HOME/.local/share/vim
-set ruler
 set scrolloff=8
 set splitright splitbelow
 set shortmess=filnxtToOc
@@ -53,11 +51,7 @@ call plug#begin('~/.local/share/vim/plugged')
         nnoremap K <plug>(lsp-hover)
         nnoremap <space>e <plug>(lsp-document-diagnostics)
         if executable('kakehashi')
-            au User lsp_setup call lsp#register_server({
-                \ 'name': 'kakehashi',
-                \ 'cmd': {server_info->['kakehashi']},
-                \ 'allowlist': ['*'],
-                \ })
+            au User lsp_setup call lsp#register_server({'name': 'kakehashi', 'cmd': {server_info->['kakehashi']}, 'allowlist': ['*']})
         endif
 call plug#end()
 colorscheme gruvbox-material
