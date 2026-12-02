@@ -6,7 +6,10 @@ run = """
 scutil --set ComputerName MBA
 scutil --set HostName MBA
 scutil --set LocalHostName MBA
-hidutil property --set '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc": 0x700000039, "HIDKeyboardModifierMappingDst": 0x7000000E0}]}'
+hidutil property --set '{"UserKeyMapping":[
+  {"HIDKeyboardModifierMappingSrc": 0x700000039, "HIDKeyboardModifierMappingDst": 0x7000000E0},
+  {"HIDKeyboardModifierMappingSrc": 0x7000000E6, "HIDKeyboardModifierMappingDst": 0xFF00000003}
+]}'
 touch ~/.bash_sessions_disable
 """
 
@@ -46,7 +49,6 @@ wvous-bl-corner = 10
 wvous-br-corner = 5
 
 [bootstrap.settings.macos.defaults."com.apple.finder"]
-AppleShowAllExtensions = true
 ShowExternalHardDrivesOnDesktop = false
 ShowHardDrivesOnDesktop = false
 ShowMountedServersOnDesktop = false
@@ -60,8 +62,7 @@ FXCalculateAllSizes = false
 [bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
 FlashDateSeparators = false
 Show24Hour = true
-ShowAMPM = true
-ShowDate = true
+ShowDate = 1
 ShowDayOfWeek = true
 ShowSeconds = true
 
@@ -75,59 +76,10 @@ EnableStandardClickToShowDesktop = false
 "NSStatusItem VisibleCC Bluetooth" = 1
 
 [bootstrap.settings.macos.defaults.NSGlobalDomain]
-trackpad = 3.0
-mouse = 3.0
+"com.apple.trackpad.scaling" = 3.0
+"com.apple.mouse.scaling" = 3.0
+AppleShowAllExtensions = true
 AppleInterfaceStyle = "Dark"
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["237"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  36,
-  786432,
-], type = "standard" } }
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["240"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  123,
-  9175040,
-], type = "standard" } }
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["241"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  124,
-  9175040,
-], type = "standard" } }
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["242"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  126,
-  9175040,
-], type = "standard" } }
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["243"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  125,
-  9175040,
-], type = "standard" } }
 
 [bootstrap.hooks.post-defaults]
 run = """
