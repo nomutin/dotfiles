@@ -1,17 +1,27 @@
 [bootstrap.macos]
 command_line_tools = true
 
+[bootstrap.files."~/.bash_sessions_disable"]
+content = ""
+
 [bootstrap.hooks.pre-defaults]
 run = """
 scutil --set ComputerName MBA
 scutil --set HostName MBA
-scutil --set LocalHostName MBA
-hidutil property --set '{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc": 0x700000039, "HIDKeyboardModifierMappingDst": 0x7000000E0}]}'
-touch ~/.bash_sessions_disable
+hidutil property --set '{"UserKeyMapping":[
+  {"HIDKeyboardModifierMappingSrc": 0x700000039, "HIDKeyboardModifierMappingDst": 0x7000000E0},
+  {"HIDKeyboardModifierMappingSrc": 0x7000000E6, "HIDKeyboardModifierMappingDst": 0xFF00000003}
+]}'
+"""
+
+[bootstrap.hooks.post-defaults]
+run = """
+killall Finder || true
+killall Dock || true
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 """
 
 [bootstrap.packages]
-"brew-cask:ghostty" = "latest"
 "brew-cask:stats" = "latest"
 "brew:tailscale" = "latest"
 
@@ -20,19 +30,19 @@ autohide = true
 autohide_delay = 0.0
 autohide_time_modifier = 0.0
 tilesize = 128
-orientation = "bottom"
 show_recents = false
 apps = [
-  "/System/Cryptexes/App/System/Applications/Safari.app",
+  "/Applications/Safari.app",
   "/System/Applications/Mail.app",
   "/System/Applications/Calendar.app",
-  "/Applications/Ghostty.app",
+  "/System/Applications/Utilities/Terminal.app",
 ]
 
 [bootstrap.settings.macos.finder]
 show_all_files = true
 show_pathbar = true
 preferred_view_style = "list"
+show_extensions_warning = false
 
 [bootstrap.settings.macos.keyboard]
 key_repeat = 1
@@ -46,22 +56,15 @@ wvous-bl-corner = 10
 wvous-br-corner = 5
 
 [bootstrap.settings.macos.defaults."com.apple.finder"]
-AppleShowAllExtensions = true
 ShowExternalHardDrivesOnDesktop = false
-ShowHardDrivesOnDesktop = false
-ShowMountedServersOnDesktop = false
-SidebarTagsSctionDisclosedState = true
 ShowRecentTags = false
-FXEnableExtensionChangeWarning = false
 NewWindowTarget = "PfHm"
 FXDefaultSearchScope = "SCcf"
-FXCalculateAllSizes = false
 
 [bootstrap.settings.macos.defaults."com.apple.menuextra.clock"]
 FlashDateSeparators = false
 Show24Hour = true
-ShowAMPM = true
-ShowDate = true
+ShowDate = 1
 ShowDayOfWeek = true
 ShowSeconds = true
 
@@ -71,67 +74,8 @@ type = "jpg"
 [bootstrap.settings.macos.defaults."com.apple.WindowManager"]
 EnableStandardClickToShowDesktop = false
 
-[bootstrap.settings.macos.defaults."com.apple.controlcenter"]
-"NSStatusItem VisibleCC Bluetooth" = 1
-
 [bootstrap.settings.macos.defaults.NSGlobalDomain]
-trackpad = 3.0
-mouse = 3.0
+"com.apple.trackpad.scaling" = 3.0
+"com.apple.mouse.scaling" = 3.0
+AppleShowAllExtensions = true
 AppleInterfaceStyle = "Dark"
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["237"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  36,
-  786432,
-], type = "standard" } }
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["240"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  123,
-  9175040,
-], type = "standard" } }
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["241"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  124,
-  9175040,
-], type = "standard" } }
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["242"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  126,
-  9175040,
-], type = "standard" } }
-
-[[bootstrap.settings.macos.defaults_entries]]
-domain = "com.apple.symbolichotkeys"
-key = "AppleSymbolicHotKeys"
-path = ["243"]
-value = { enabled = true, value = { parameters = [
-  65535,
-  125,
-  9175040,
-], type = "standard" } }
-
-[bootstrap.hooks.post-defaults]
-run = """
-killall Finder || true
-killall Dock || true
-/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
-"""
