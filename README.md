@@ -15,14 +15,21 @@ Settings for:
 - [tmux](./.config/tmux/tmux.conf) (multiplexer)
 - [mise](./.config/mise/config.toml) (CLI manager)
 - [kakehashi](./.config/kakehashi/kakehashi.toml) (LSP bridge)
-- [ghostty](./.config/ghostty/config.ghostty) (terminal emulator)
-- **(unused)** ~~[neovim](./.config/nvim/init.lua) (text editor)~~
-- **(unused)** ~~[alacritty](./.config/alacritty/alacritty.toml) (terminal emulator)~~
 
 <!-- markdownlint-disable MD033 MD001 -->
 <details>
 
-<summary>App-Specific Installation</summary>
+<summary>Archived Configs</summary>
+
+- [ghostty] (terminal emulator)
+- [neovim] (text editor)
+- [alacritty] (terminal emulator)
+
+</details>
+
+<details>
+
+<summary>Install Individual Configs</summary>
 
 ### vim
 
@@ -38,3 +45,7 @@ curl -fsSL https://nomutin.github.io/dotfiles/.config/tmux/tmux.conf -o ~/.tmux.
 
 </details>
 <!-- markdownlint-enable MD033 MD001 -->
+
+[ghostty]: https://github.com/nomutin/dotfiles/blob/bfc67a080f992c79c978a35a8fc454b99db41cfe/.config/ghostty/config.ghostty
+[neovim]: https://github.com/nomutin/dotfiles/blob/bfc67a080f992c79c978a35a8fc454b99db41cfe/.config/nvim/init.lua
+[alacritty]: https://github.com/nomutin/dotfiles/blob/bfc67a080f992c79c978a35a8fc454b99db41cfe/.config/alacritty/alacritty.toml
